@@ -1,0 +1,229 @@
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+h1 {
+  margin: 0;
+  color: #2f2646;
+  font-size: 29px;
+  letter-spacing: -0.04em;
+}
+.table-card {
+  overflow: hidden;
+  border: 1px solid #e9e4f2;
+  border-radius: 14px;
+  background: #fff;
+}
+.table-scroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.table-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 20px;
+}
+.filters {
+  display: flex;
+  gap: 10px;
+}
+.filters input {
+  width: 270px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.status-select {
+  width: 150px;
+  font-size: 12px;
+}
+.group-select {
+  width: 160px;
+  font-size: 12px;
+}
+:host ::ng-deep .status-select .ant-select-selector,
+:host ::ng-deep .group-select .ant-select-selector {
+  border-radius: 8px;
+}
+.sort-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.employee-identity {
+  min-width: 0;
+}
+.employee-identity > span {
+  display: block;
+  min-width: 0;
+}
+.employee-identity strong,
+.employee-identity small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.employee-identity strong {
+  color: #322a42;
+  font-size: 11px;
+}
+.employee-identity small {
+  color: #9a91a6;
+  font-size: 10px;
+}
+.group-chip {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f1edfa;
+  color: #6953b5;
+  font-size: 10px;
+  font-weight: 700;
+}
+.muted-cell {
+  color: #81798e;
+  font-size: 11px;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f4f1f6;
+  color: #847a91;
+  font-size: 10px;
+  font-weight: 700;
+}
+.status-pill.active {
+  background: #e9f7f1;
+  color: #318b62;
+}
+.status-pill i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.actions {
+  white-space: nowrap;
+}
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-top: 1px solid #f0edf5;
+}
+.result-count {
+  color: #91899f;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+}
+.mobile-pagination {
+  display: none;
+}
+.page-size-select {
+  width: 130px;
+  font-size: 12px;
+}
+:host ::ng-deep .page-size-select .ant-select-selector {
+  border-radius: 6px;
+}
+:host ::ng-deep .pagination .ant-pagination-item,
+:host ::ng-deep .pagination .ant-pagination-prev,
+:host ::ng-deep .pagination .ant-pagination-next {
+  border-radius: 6px;
+}
+:host ::ng-deep .pagination .ant-pagination-item-active {
+  border-color: #6b54c6;
+}
+:host ::ng-deep .pagination .ant-pagination-item-active a {
+  color: #6b54c6;
+}
+.empty {
+  padding: 25px;
+  text-align: center;
+  color: #8d839a;
+}
+@media (max-width: 1050px) {
+  .table-toolbar {
+    justify-content: flex-start;
+  }
+  .filters,
+  .filters input {
+    width: 100%;
+  }
+  .table-scroll nz-table {
+    min-width: 850px;
+  }
+}
+@media (max-width: 700px) {
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .page-heading a {
+    width: 100%;
+    text-align: center;
+  }
+  .filters {
+    flex-direction: column;
+  }
+  .status-select,
+  .group-select {
+    width: 100%;
+  }
+  .table-scroll th:last-child,
+  .table-scroll td:last-child {
+    position: sticky;
+    right: 0;
+    z-index: 1;
+    background: #fff;
+    box-shadow: -8px 0 14px -12px #35265344;
+  }
+  .table-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+  .result-count {
+    order: 2;
+    text-align: center;
+  }
+  .pagination {
+    order: 1;
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .desktop-pagination {
+    display: none;
+  }
+  .mobile-pagination {
+    display: block;
+    white-space: nowrap;
+  }
+  .page-size-select {
+    order: -1;
+    width: min(100%, 190px);
+  }
+}

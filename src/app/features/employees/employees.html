@@ -1,0 +1,35 @@
+<svg class="action-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="employee-view-icon" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="employee-edit-icon" viewBox="0 0 24 24"><path d="M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 3 5 5-9 9-4 1 1-4 9-9Z"/></symbol>
+  <symbol id="employee-delete-icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></symbol>
+</svg>
+<section class="page-heading">
+  <h1>Daftar karyawan</h1>
+  <a nz-button nzType="primary" routerLink="/admin/employees/add" queryParamsHandling="preserve">+ Tambah karyawan</a>
+</section>
+<section class="table-card" aria-label="Daftar karyawan">
+  <div class="table-toolbar">
+    <div class="filters"><input nz-input type="search" [value]="searchText()" (input)="setKeyword($event)" placeholder="Cari nama, username, email…" aria-label="Cari karyawan" />
+      <nz-select class="status-select" nzSize="large" [ngModel]="store.status()" (ngModelChange)="setStatus($event)" aria-label="Filter status"><nz-option nzValue="all" nzLabel="Semua status" />@for (status of statuses; track status.value) { <nz-option [nzValue]="status.value" [nzLabel]="status.label" /> }</nz-select>
+      <nz-select class="group-select" nzSize="large" nzShowSearch [ngModel]="store.group()" (ngModelChange)="setGroup($event)" aria-label="Filter grup"><nz-option nzValue="all" nzLabel="Semua grup" />@for (group of groups; track group) { <nz-option [nzValue]="group" [nzLabel]="group" /> }</nz-select>
+    </div>
+  </div>
+  <div class="table-scroll"><nz-table [nzData]="paged()" [nzFrontPagination]="false" [nzShowPagination]="false" nzSize="middle" nzTableLayout="fixed">
+    <thead><tr><th nzWidth="65px"><button class="sort-button" type="button" (click)="sort('id')">ID ↕</button></th><th><button class="sort-button" type="button" (click)="sort('firstName')">Karyawan ↕</button></th><th nzWidth="125px"><button class="sort-button" type="button" (click)="sort('group')">Grup ↕</button></th><th nzWidth="130px"><button class="sort-button" type="button" (click)="sort('basicSalary')">Gaji pokok ↕</button></th><th nzWidth="95px">Status</th><th nzWidth="120px"><button class="sort-button" type="button" (click)="sort('birthDate')">Lahir ↕</button></th><th nzWidth="140px">Aksi</th></tr></thead>
+    <tbody>@for (employee of paged(); track employee.id) {
+      <tr><td class="muted-cell">{{ employee.id }}</td>
+        <td><div class="employee-identity"><span><strong>{{ employee.firstName }} {{ employee.lastName }}</strong><small>{{ employee.email }}</small></span></div></td>
+        <td><span class="group-chip">{{ employee.group }}</span></td>
+        <td class="muted-cell">{{ employee.basicSalary | currency:'IDR':'symbol':'1.2-2':'id' }}</td>
+        <td><span class="status-pill" [class.active]="employee.status === 'Active'"><i></i>{{ employee.status === 'Active' ? 'Aktif' : 'Nonaktif' }}</span></td>
+        <td class="muted-cell">{{ employee.birthDate | date:'dd MMM yyyy' }}</td>
+        <td class="actions"><div class="action-buttons">
+          <a class="icon-action icon-action--view" [routerLink]="['/admin/employees', employee.id]" queryParamsHandling="preserve" title="Lihat detail" [attr.aria-label]="'Lihat detail ' + employee.firstName + ' ' + employee.lastName"><svg aria-hidden="true"><use href="#employee-view-icon" /></svg></a>
+          <button class="icon-action icon-action--edit" type="button" (click)="edit(employee)" title="Edit" [attr.aria-label]="'Edit ' + employee.firstName + ' ' + employee.lastName"><svg aria-hidden="true"><use href="#employee-edit-icon" /></svg></button>
+          <button class="icon-action icon-action--delete" type="button" (click)="confirmDelete(employee)" title="Hapus" [attr.aria-label]="'Hapus ' + employee.firstName + ' ' + employee.lastName"><svg aria-hidden="true"><use href="#employee-delete-icon" /></svg></button>
+        </div></td>
+      </tr>
+    } @empty { <tr><td colspan="7" class="empty">Tidak ada karyawan yang sesuai.</td></tr> }</tbody>
+  </nz-table></div>
+  <div class="table-footer"><span class="result-count">Menampilkan {{ filtered().length }} dari {{ store.employees().length }} karyawan</span><div class="pagination"><nz-pagination class="desktop-pagination" [nzPageIndex]="store.page()" [nzTotal]="filtered().length" [nzPageSize]="store.pageSize()" (nzPageIndexChange)="setPage($event)" /><nz-pagination class="mobile-pagination" nzSimple [nzPageIndex]="store.page()" [nzTotal]="filtered().length" [nzPageSize]="store.pageSize()" (nzPageIndexChange)="setPage($event)" /><nz-select class="page-size-select" [ngModel]="store.pageSize()" (ngModelChange)="setPageSize($event)" aria-label="Jumlah karyawan per halaman">@for (size of pageSizeOptions; track size) { <nz-option [nzValue]="size" [nzLabel]="size + ' / halaman'" /> }</nz-select></div></div>
+</section>

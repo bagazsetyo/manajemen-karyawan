@@ -1,0 +1,26 @@
+<main class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <h1 id="login-title">Manajemen Karyawan</h1>
+    <p class="login-description">Masuk untuk mengelola data karyawan.</p>
+
+    @if (error()) { <nz-alert nzType="error" [nzMessage]="error()" nzShowIcon /> }
+
+    <form nz-form nzLayout="vertical" [formGroup]="form" (ngSubmit)="submit()">
+      <nz-form-item>
+        <nz-form-label nzRequired>Username</nz-form-label>
+        <nz-form-control nzErrorTip="Username wajib diisi">
+          <input nz-input formControlName="username" type="text" autocomplete="username" placeholder="Masukkan username" />
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label nzRequired>Kata sandi</nz-form-label>
+        <nz-form-control nzErrorTip="Kata sandi wajib diisi">
+          <input nz-input formControlName="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" />
+        </nz-form-control>
+      </nz-form-item>
+      <button nz-button nzType="primary" type="submit" class="login-submit">Masuk</button>
+    </form>
+
+    <p class="demo-credentials">Akun demo: <strong>{{ demoAccount.username }}</strong> / <strong>{{ demoAccount.password }}</strong></p>
+  </section>
+</main>

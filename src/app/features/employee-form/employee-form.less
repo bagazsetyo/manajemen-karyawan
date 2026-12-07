@@ -1,0 +1,118 @@
+.page-heading {
+  margin-bottom: 22px;
+}
+h1 {
+  margin: 0 0 3px;
+  color: #2f2646;
+  font-size: 29px;
+  letter-spacing: -0.04em;
+}
+.page-heading p {
+  margin: 0;
+  color: #91899f;
+  font-size: 12px;
+}
+.form-card {
+  width: 100%;
+  padding: 34px 32px;
+  border: 1px solid #e9e4f2;
+  border-radius: 14px;
+  background: #fff;
+}
+.form-content {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 24px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  color: #443956;
+  font-size: 12px;
+  font-weight: 650;
+}
+.field-label::after {
+  content: '*';
+  margin-left: 4px;
+  color: #d43c55;
+}
+.field--wide {
+  grid-column: 1 / -1;
+}
+.field textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.field input,
+.field nz-select,
+.field nz-date-picker {
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.field input:focus {
+  border-color: #6b54c6;
+  outline: none;
+}
+:host ::ng-deep .field .ant-select-selector,
+:host ::ng-deep .field .ant-picker {
+  min-height: 40px;
+  border-radius: 8px;
+}
+:host ::ng-deep .field .ant-picker input {
+  height: auto;
+}
+.error {
+  color: #d43c55;
+  font-size: 11px;
+  font-weight: 500;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #eeeaf5;
+}
+.form-actions button,
+.form-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  line-height: 1;
+}
+.missing h2 {
+  margin: 0 0 18px;
+  color: #2f2646;
+}
+@media (max-width: 700px) {
+  .form-card {
+    padding: 22px 18px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .field--wide {
+    grid-column: 1;
+  }
+  .form-actions > * {
+    flex: 1;
+    text-align: center;
+  }
+}

@@ -1,0 +1,102 @@
+:root {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: #302746;
+  background: #f7f5fb;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+
+.action-icon-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  text-decoration: none;
+  cursor: pointer;
+}
+.icon-action svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-action--view {
+  color: #6b54c6;
+  background: #f1edfa;
+}
+.icon-action--edit {
+  color: #a66b1d;
+  background: #fff3dc;
+}
+.icon-action--delete {
+  color: #c7445f;
+  background: #ffedf0;
+}
+.icon-action:hover {
+  filter: brightness(0.94);
+}
+.icon-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.employee-delete-modal .ant-modal-content {
+  border-radius: 14px;
+}
+
+.employee-delete-modal .ant-modal-confirm-body .ant-modal-confirm-title {
+  color: #302746;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.employee-delete-modal .ant-modal-confirm-body .ant-modal-confirm-content {
+  color: #79718e;
+  line-height: 1.6;
+}
+
+.employee-delete-modal .ant-modal-confirm-body > .anticon {
+  color: #cf3f5b;
+}
+
+.employee-delete-modal .ant-modal-confirm-btns .ant-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+}
+
+.employee-delete-modal .ant-modal-confirm-btns .ant-btn-primary {
+  border-color: #cf3f5b;
+  background: #cf3f5b;
+}
+
+.employee-delete-modal .ant-modal-confirm-btns .ant-btn-primary:hover {
+  border-color: #b9304c;
+  background: #b9304c;
+}
