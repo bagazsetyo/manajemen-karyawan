@@ -1,21 +1,150 @@
-<section class="page-heading"><h1>{{ isEdit ? 'Edit karyawan' : 'Tambah karyawan' }}</h1><p>{{ isEdit ? 'Perbarui data karyawan.' : 'Lengkapi seluruh data karyawan baru.' }}</p></section>
-@if (!isEdit || employee) {
-  <form class="form-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+<section class="page-heading">
+  <h1>{{ isDetail ? 'Detail karyawan' : isEdit ? 'Edit karyawan' : 'Tambah karyawan' }}</h1>
+  @if (!isDetail) {
+    <p>{{ isEdit ? 'Perbarui data karyawan.' : 'Lengkapi seluruh data karyawan baru.' }}</p>
+  }
+</section>
+@if (!hasEmployeeId || employee) {
+  <form
+    class="form-card"
+    [class.form-card--readonly]="isDetail"
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    novalidate
+  >
     <div class="form-content">
       <div class="form-grid">
-        <label class="field"><span class="field-label">Username</span><input nz-input formControlName="username" autocomplete="off" placeholder="contoh: aditya.pratama" />@if(showError('username')){<small class="error">Username wajib diisi.</small>}</label>
-        <label class="field"><span class="field-label">Nama depan</span><input nz-input formControlName="firstName" placeholder="Nama depan" />@if(showError('firstName')){<small class="error">Nama depan wajib diisi.</small>}</label>
-        <label class="field"><span class="field-label">Nama belakang</span><input nz-input formControlName="lastName" placeholder="Nama belakang" />@if(showError('lastName')){<small class="error">Nama belakang wajib diisi.</small>}</label>
-        <label class="field"><span class="field-label">Email</span><input nz-input formControlName="email" type="email" placeholder="nama@example.com" />@if(showError('email')){<small class="error">{{ form.controls.email.hasError('required') ? 'Email wajib diisi.' : 'Format email tidak valid.' }}</small>}</label>
-        <div class="field"><label class="field-label" for="employee-birth-date">Tanggal dan waktu lahir</label><nz-date-picker id="employee-birth-date" formControlName="birthDate" [nzShowTime]="timeOptions" nzFormat="dd MMM yyyy HH:mm" nzPlaceHolder="Pilih tanggal dan waktu" [nzDisabledDate]="disableFutureDate" />@if(showError('birthDate')){<small class="error">{{ form.controls.birthDate.hasError('required') ? 'Tanggal lahir wajib diisi.' : 'Tanggal lahir tidak boleh setelah hari ini.' }}</small>}</div>
-        <label class="field"><span class="field-label">Gaji pokok</span><input nz-input formControlName="basicSalary" type="number" min="0" step="0.01" placeholder="Contoh: 7500000" />@if(showError('basicSalary')){<small class="error">{{ form.controls.basicSalary.hasError('required') ? 'Gaji pokok wajib diisi.' : 'Gaji pokok harus berupa angka positif.' }}</small>}</label>
-        <div class="field"><label class="field-label" for="employee-status">Status</label><nz-select id="employee-status" formControlName="status" nzPlaceHolder="Pilih status">@for (status of statuses; track status.value) { <nz-option [nzValue]="status.value" [nzLabel]="status.label" /> }</nz-select>@if(showError('status')){<small class="error">Status wajib dipilih.</small>}</div>
-        <div class="field"><label class="field-label" for="employee-group">Grup</label><nz-select id="employee-group" formControlName="group" nzShowSearch nzPlaceHolder="Cari dan pilih grup">@for(group of groups; track group){<nz-option [nzValue]="group" [nzLabel]="group" />}</nz-select>@if(showError('group')){<small class="error">Grup wajib dipilih.</small>}</div>
-        <div class="field field--wide"><label class="field-label" for="employee-description">Deskripsi</label><textarea nz-input id="employee-description" formControlName="description" rows="3" placeholder="Tulis deskripsi singkat karyawan"></textarea>@if(showError('description')){<small class="error">Deskripsi wajib diisi.</small>}</div>
+        <label class="field"
+          ><span class="field-label">Username</span
+          ><input
+            nz-input
+            formControlName="username"
+            autocomplete="off"
+            placeholder="contoh: aditya.pratama"
+          />
+          @if (showError('username')) {
+            <small class="error">Username wajib diisi.</small>
+          }
+        </label>
+        <label class="field"
+          ><span class="field-label">Nama depan</span
+          ><input nz-input formControlName="firstName" placeholder="Nama depan" />
+          @if (showError('firstName')) {
+            <small class="error">Nama depan wajib diisi.</small>
+          }
+        </label>
+        <label class="field"
+          ><span class="field-label">Nama belakang</span
+          ><input nz-input formControlName="lastName" placeholder="Nama belakang" />
+          @if (showError('lastName')) {
+            <small class="error">Nama belakang wajib diisi.</small>
+          }
+        </label>
+        <label class="field"
+          ><span class="field-label">Email</span
+          ><input nz-input formControlName="email" type="email" placeholder="nama@example.com" />
+          @if (showError('email')) {
+            <small class="error">{{
+              form.controls.email.hasError('required')
+                ? 'Email wajib diisi.'
+                : 'Format email tidak valid.'
+            }}</small>
+          }
+        </label>
+        <div class="field">
+          <label class="field-label" for="employee-birth-date">Tanggal dan waktu lahir</label
+          ><nz-date-picker
+            id="employee-birth-date"
+            formControlName="birthDate"
+            [nzShowTime]="timeOptions"
+            nzFormat="dd MMM yyyy HH:mm"
+            nzPlaceHolder="Pilih tanggal dan waktu"
+            [nzDisabledDate]="disableFutureDate"
+          />
+          @if (showError('birthDate')) {
+            <small class="error">{{
+              form.controls.birthDate.hasError('required')
+                ? 'Tanggal lahir wajib diisi.'
+                : 'Tanggal lahir tidak boleh setelah hari ini.'
+            }}</small>
+          }
+        </div>
+        <label class="field"
+          ><span class="field-label">Gaji pokok</span
+          ><input
+            nz-input
+            formControlName="basicSalary"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Contoh: 7500000"
+          />
+          @if (showError('basicSalary')) {
+            <small class="error">{{
+              form.controls.basicSalary.hasError('required')
+                ? 'Gaji pokok wajib diisi.'
+                : 'Gaji pokok harus berupa angka positif.'
+            }}</small>
+          }
+        </label>
+        <div class="field">
+          <label class="field-label" for="employee-status">Status</label
+          ><nz-select id="employee-status" formControlName="status" nzPlaceHolder="Pilih status">
+            @for (status of statuses; track status.value) {
+              <nz-option [nzValue]="status.value" [nzLabel]="status.label" />
+            }
+          </nz-select>
+          @if (showError('status')) {
+            <small class="error">Status wajib dipilih.</small>
+          }
+        </div>
+        <div class="field">
+          <label class="field-label" for="employee-group">Grup</label
+          ><nz-select
+            id="employee-group"
+            formControlName="group"
+            nzShowSearch
+            nzPlaceHolder="Cari dan pilih grup"
+          >
+            @for (group of groups; track group) {
+              <nz-option [nzValue]="group" [nzLabel]="group" />
+            }
+          </nz-select>
+          @if (showError('group')) {
+            <small class="error">Grup wajib dipilih.</small>
+          }
+        </div>
+        <div class="field field--wide">
+          <label class="field-label" for="employee-description">Deskripsi</label
+          ><textarea
+            nz-input
+            id="employee-description"
+            formControlName="description"
+            rows="3"
+            placeholder="Tulis deskripsi singkat karyawan"
+          ></textarea>
+          @if (showError('description')) {
+            <small class="error">Deskripsi wajib diisi.</small>
+          }
+        </div>
       </div>
-      <div class="form-actions"><a nz-button routerLink="/admin/employees" queryParamsHandling="preserve">Batal</a><button nz-button nzType="primary" type="submit">{{ isEdit ? 'Simpan perubahan' : 'Simpan karyawan' }}</button></div>
+      <div class="form-actions">
+        @if (isDetail) {
+          <a nz-button nzType="primary" routerLink="/admin/employees" queryParamsHandling="preserve"
+            >OK</a
+          >
+        } @else {
+          <a nz-button routerLink="/admin/employees" queryParamsHandling="preserve">Batal</a
+          ><button nz-button nzType="primary" type="submit">
+            {{ isEdit ? 'Simpan perubahan' : 'Simpan karyawan' }}
+          </button>
+        }
+      </div>
     </div>
   </form>
 } @else {
-  <section class="form-card missing"><h2>Karyawan tidak ditemukan</h2><a nz-button routerLink="/admin/employees" queryParamsHandling="preserve">Kembali ke daftar</a></section>
+  <section class="form-card missing">
+    <h2>Karyawan tidak ditemukan</h2>
+    <a nz-button routerLink="/admin/employees" queryParamsHandling="preserve">Kembali ke daftar</a>
+  </section>
 }

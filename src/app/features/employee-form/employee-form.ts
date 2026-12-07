@@ -63,9 +63,14 @@ export class EmployeeForm {
   readonly statuses = EMPLOYEE_STATUSES;
   readonly timeOptions = { nzFormat: 'HH:mm' };
   readonly submitted = signal(false);
+  readonly hasEmployeeId = this.route.snapshot.paramMap.has('id');
   readonly employeeId = Number(this.route.snapshot.paramMap.get('id'));
-  readonly isEdit = Number.isInteger(this.employeeId) && this.employeeId > 0;
-  readonly employee = this.isEdit ? this.store.getById(this.employeeId) : undefined;
+  readonly isDetail = this.route.snapshot.data['mode'] === 'detail';
+  readonly isEdit = this.hasEmployeeId && !this.isDetail;
+  readonly employee =
+    this.hasEmployeeId && Number.isInteger(this.employeeId) && this.employeeId > 0
+      ? this.store.getById(this.employeeId)
+      : undefined;
   readonly disableFutureDate = (date: Date): boolean => date.getTime() > Date.now();
 
   readonly form = new FormGroup({
@@ -109,6 +114,10 @@ export class EmployeeForm {
     if (this.employee) {
       this.form.patchValue(this.employee);
     }
+
+    if (this.isDetail) {
+      this.form.disable({ emitEvent: false });
+    }
   }
 
   showError(name: keyof EmployeeForm['form']['controls']): boolean {
@@ -117,6 +126,10 @@ export class EmployeeForm {
   }
 
   submit(): void {
+    if (this.isDetail) {
+      return;
+    }
+
     this.submitted.set(true);
     this.form.markAllAsTouched();
 
@@ -148,7 +161,7 @@ export class EmployeeForm {
         return;
       }
 
-      this.notification.success(
+      this.notification.warning(
         'Karyawan diperbarui',
         `${employeeData.firstName} ${employeeData.lastName} berhasil diperbarui.`,
         { nzPlacement: 'topRight' },

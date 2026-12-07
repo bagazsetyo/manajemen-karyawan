@@ -31,9 +31,8 @@ export const routes: Routes = [
       {
         path: 'employees/:id',
         loadComponent: () =>
-          import('./features/employee-detail/employee-detail').then(
-            (module) => module.EmployeeDetail,
-          ),
+          import('./features/employee-form/employee-form').then((module) => module.EmployeeForm),
+        data: { mode: 'detail' },
       },
       {
         path: 'employees',

@@ -144,7 +144,17 @@ export class Employees {
     this.updateQueryParams();
   }
 
+  sortIndicator(key: EmployeeSortKey): string {
+    if (this.store.sortKey() !== key) {
+      return '↕';
+    }
+
+    return this.store.sortDirection() === 'asc' ? '↑' : '↓';
+  }
+
   edit(employee: Employee): void {
+    this.notification.warning('Edit karyawan', '', { nzPlacement: 'topRight' });
+
     void this.router.navigate(['/admin/employees', employee.id, 'edit'], {
       queryParamsHandling: 'preserve',
     });
@@ -173,7 +183,7 @@ export class Employees {
     this.store.page.set(Math.min(this.store.page(), lastPage));
     this.updateQueryParams();
 
-    this.notification.success(
+    this.notification.error(
       'Karyawan dihapus',
       `${employee.firstName} ${employee.lastName} berhasil dihapus.`,
       { nzPlacement: 'topRight' },

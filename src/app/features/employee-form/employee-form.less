@@ -43,6 +43,25 @@ h1 {
   margin-left: 4px;
   color: #d43c55;
 }
+.form-card--readonly .field-label::after {
+  content: none;
+}
+.form-card--readonly input:disabled,
+.form-card--readonly textarea:disabled {
+  color: #443956;
+  background: #faf9fc;
+  cursor: default;
+}
+:host ::ng-deep .form-card--readonly .ant-select-disabled .ant-select-selector,
+:host ::ng-deep .form-card--readonly .ant-picker-disabled {
+  color: #443956;
+  background: #faf9fc;
+  cursor: default;
+}
+:host ::ng-deep .form-card--readonly .ant-select-disabled .ant-select-selection-item,
+:host ::ng-deep .form-card--readonly .ant-picker-disabled input {
+  color: #443956;
+}
 .field--wide {
   grid-column: 1 / -1;
 }
