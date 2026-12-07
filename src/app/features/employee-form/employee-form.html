@@ -70,21 +70,30 @@
           }
         </div>
         <label class="field"
-          ><span class="field-label">Gaji pokok</span
-          ><input
-            nz-input
-            formControlName="basicSalary"
-            type="number"
-            min="0"
-            step="0.01"
-            placeholder="Contoh: 7500000"
-          />
-          @if (showError('basicSalary')) {
-            <small class="error">{{
-              form.controls.basicSalary.hasError('required')
-                ? 'Gaji pokok wajib diisi.'
-                : 'Gaji pokok harus berupa angka positif.'
-            }}</small>
+          ><span class="field-label">Gaji pokok</span>
+          @if (isDetail) {
+            <input
+              nz-input
+              type="text"
+              [value]="employee?.basicSalary | currency: 'IDR' : 'symbol' : '1.2-2' : 'id'"
+              readonly
+            />
+          } @else {
+            <input
+              nz-input
+              formControlName="basicSalary"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="Contoh: 7500000"
+            />
+            @if (showError('basicSalary')) {
+              <small class="error">{{
+                form.controls.basicSalary.hasError('required')
+                  ? 'Gaji pokok wajib diisi.'
+                  : 'Gaji pokok harus berupa angka positif.'
+              }}</small>
+            }
           }
         </label>
         <div class="field">

@@ -1,3 +1,4 @@
+import { CurrencyPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import {
   FormControl,
@@ -43,6 +44,7 @@ const finiteSalary: ValidatorFn = (control) => {
 
 @Component({
   imports: [
+    CurrencyPipe,
     ReactiveFormsModule,
     RouterLink,
     NzButtonModule,
